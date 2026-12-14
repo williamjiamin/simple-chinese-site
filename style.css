@@ -278,3 +278,29 @@ footer p { margin: 4px 0; }
   body, main { color: black; background: white; }
   nav a { min-height: 0; padding: 0; border: none; }
 }
+
+/* HSK 3-4 Bridge Cards */
+main.bridge-main { max-width: none; margin: 0; padding: 0; }
+.bridge-intro { margin-bottom: 24px; }
+.bridge-intro h1 { margin: 6px 0 10px; font-size: clamp(1.85rem, 3.4vw, 2.5rem); line-height: 1.15; }
+.component-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.component-strip > span { padding: 5px 12px; border: 1px solid var(--stone); border-radius: 999px; background: var(--sage); color: var(--celadon); font-size: .88rem; font-weight: 600; }
+.bridge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bridge-card { background: #fff; border: 1px solid var(--stone); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.bridge-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .78rem; }
+.bridge-num { font-weight: 700; color: var(--cinnabar); text-transform: uppercase; letter-spacing: .05em; }
+.tone-badge { padding: 3px 10px; border-radius: 999px; background: var(--sage); color: var(--celadon); font-weight: 600; }
+.bridge-word { font-size: 1.75rem; line-height: 1.25; margin: 0; }
+.bridge-word small { font-size: .95rem; font-weight: 500; color: var(--soft); margin-left: 6px; }
+.bridge-pinyin { font-size: .95rem; font-weight: 600; color: var(--celadon); }
+.bridge-move { font-size: .9rem; color: var(--ink); }
+.split-box { padding: 10px 12px; background: var(--ivory); border: 1px solid var(--stone); border-radius: 10px; font-size: .86rem; display: flex; flex-direction: column; gap: 3px; }
+.component-note { color: var(--soft); margin-top: 2px; }
+.example-box { padding: 10px 12px; border-left: 3px solid var(--celadon); background: var(--paper); font-size: .9rem; }
+.ex-zh { font-weight: 600; font-size: 1rem; }
+.ex-py { color: var(--celadon); font-size: .86rem; }
+.ex-en { color: var(--soft); font-size: .86rem; }
+.bridge-card details { border: 1px solid var(--stone); border-radius: 8px; padding: 6px 10px; font-size: .85rem; margin-top: auto; }
+.bridge-card summary { cursor: pointer; font-weight: 600; color: var(--celadon); }
+.bridge-card details ul { margin: 6px 0 2px; padding-left: 1.2rem; }
+@media (max-width: 760px) { .bridge-grid { grid-template-columns: 1fr; } }
