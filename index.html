@@ -6,105 +6,78 @@
 <title>Simple Chinese: Pinyin &amp; Hanzi — learn Mandarin sounds, tones, and characters</title>
 <meta name="description" content="A systematic Mandarin-learning app for iPhone and iPad: Pinyin, interactive tones, HSK-aligned vocabulary, Hanzi handwriting, quizzes, and private on-device progress.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home-study.css">
 </head>
-<body>
-<div class="sheet">
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="chop" aria-hidden="true">简</span>
-      <span>SimpleChinese</span>
-    </a>
-    <nav aria-label="Site links">
-      <a href="mandarin-tones.html" data-practice="tones">Tone Pairs</a>
-      <a href="hanzi-strokes.html" data-practice="strokes">Stroke Pad</a>
-      <a href="hsk-bridge.html">HSK Bridge</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="support.html">Support</a>
-    </nav>
-    <span class="badge">Coming soon to the App Store</span>
-  </header>
-
-  <main class="studio-grid">
-    <section class="studio-left">
-      <p class="eyebrow">SOUND → PĪNYĪN → TONE → CHARACTER → SENTENCE</p>
-      <h1>Simple Chinese: <span class="celadon"><span class="tone t1">Pīn</span><span class="tone t1">yīn</span> &amp; <span class="tone t4">Hàn</span><span class="tone t4">zì</span></span></h1>
-      <p class="tagline">Sound → pinyin → tone → meaning → character → word → sentence. One connected path, for iPhone and iPad.</p>
-
-      <div class="private-box">
-        <h2>Private by design</h2>
-        <p>No account. No ads. No tracking. Version 1.0 contains no speaking or recording lessons, and learning progress lives only on your device. Every included lesson is free and works offline after installation. Optional Explore loads public pictures and linked dictionary entries online; see our <a href="privacy.html">privacy policy</a> for connection and request-data handling.</p>
-      </div>
-
-      <div class="pillars">
-        <article class="pillar">
-          <h2>See and hear how Mandarin works</h2>
-          <p>Start with a seven-day Pinyin bootcamp, interactive tone contours, and clearly labelled on-device Chinese narration. Authored Pinyin and tone guidance connect each sound to the words and characters you are learning.</p>
-        </article>
-        <article class="pillar">
-          <h2>Write characters the right way</h2>
-          <p>Stroke-order animation, guided tracing, then writing from memory — three assistance levels that fade as you improve, powered by real stroke data. Works with your finger or Apple Pencil.</p>
-        </article>
-        <article class="pillar">
-          <h2>A curriculum, not a card deck</h2>
-          <p>Follow 535 structured lessons across HSK levels 1–6, with more than 5,000 reading, vocabulary, sentence-building, quiz, and writing exercises. The seven-day Pinyin bootcamp never locks you out for missing a day.</p>
-        </article>
-      </div>
-    </section>
-
-    <aside class="studio-right" aria-label="Tone contours and stroke tracing preview">
-      <div class="panel">
-        <p class="panel-kicker">TONE LAB · THE FOUR CONTOURS</p>
-        <div class="tone-grid">
-          <div class="tone-card">
-            <div class="syllable">mā · <span lang="zh-Hans">妈</span></div>
-            <svg viewBox="0 0 90 28" aria-hidden="true"><path d="M8 10 L82 10" stroke="#3D6B5B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-            <div class="tone-meta">mother · 1st Tone (High Level)</div>
-          </div>
-          <div class="tone-card">
-            <div class="syllable">má · <span lang="zh-Hans">麻</span></div>
-            <svg viewBox="0 0 90 28" aria-hidden="true"><path d="M8 22 Q45 18 82 6" stroke="#3D6B5B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-            <div class="tone-meta">hemp · 2nd Tone (Rising)</div>
-          </div>
-          <div class="tone-card">
-            <div class="syllable">mǎ · <span lang="zh-Hans">马</span></div>
-            <svg viewBox="0 0 90 28" aria-hidden="true"><path d="M8 14 Q42 28 82 10" stroke="#3D6B5B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-            <div class="tone-meta">horse · 3rd Tone (Dipping)</div>
-          </div>
-          <div class="tone-card">
-            <div class="syllable">mà · <span lang="zh-Hans">骂</span></div>
-            <svg viewBox="0 0 90 28" aria-hidden="true"><path d="M8 6 Q45 14 82 23" stroke="#3D6B5B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-            <div class="tone-meta">scold · 4th Tone (Falling)</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="studio-lower">
-        <div class="panel stroke-panel">
-          <p class="panel-kicker">STROKE STUDIO</p>
-          <div class="mi-grid" lang="zh-Hans" aria-label="Character Yong">永</div>
-          <p class="caption">Finger &amp; Apple Pencil tracing · Real stroke data</p>
-        </div>
-        <div class="panel track-panel">
-          <p class="panel-kicker">CURRICULUM · HSK 1–6</p>
-          <div class="hsk-pills">
-            <span class="active">HSK 1</span>
-            <span class="active">HSK 2</span>
-            <span class="active">HSK 3</span>
-            <span>HSK 4</span>
-            <span>HSK 5</span>
-            <span>HSK 6</span>
-          </div>
-          <p class="caption">535 structured lessons · 5,000+ reading &amp; writing exercises</p>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <footer>
-    <p>© 2026 LIPAI WANG · <a href="mailto:williamjiaminus@gmail.com">williamjiaminus@gmail.com</a></p>
-    <p>"Simple Chinese" is an independent app. HSK level alignment is provided for guidance; this app is not affiliated with or endorsed by the HSK test authorities.</p>
-  </footer>
+<body class="sc-home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="mast">
+<div class="sc-shell mast-layout">
+<div class="brand"><span class="seal" lang="zh-Hans" aria-hidden="true">简</span>SimpleChinese</div>
+<nav class="sc-nav" aria-label="Explore">
+<a href="#curriculum">Curriculum</a>
+<a href="#tone-lab">Tone Lab</a>
+<a href="#stroke-studio">Stroke Studio</a>
+<a href="mandarin-tones.html">Tone Pairs</a>
+<a href="hanzi-strokes.html">Stroke Pad</a>
+<a href="hsk-bridge.html">HSK Bridge</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<span class="badge">Coming soon to the App Store</span>
 </div>
+</header>
+<main class="sc-shell sc-main" id="main">
+<div class="opening">
+<section class="hero" aria-labelledby="intro">
+<p class="path-line">SOUND → PINYIN → TONE → CHARACTER</p>
+<h1 id="intro">Simple Chinese: <span class="title-accent" lang="zh-Latn-pinyin">Pīnyīn &amp; Hànzì</span></h1>
+<p class="tagline">Sound → pinyin → tone → meaning → character → word → sentence. One connected path, for iPhone and iPad.</p>
+<h2 id="bootcamp">See and hear how Mandarin works</h2>
+<p>Start with a seven-day Pinyin bootcamp, interactive tone contours, and clearly labelled on-device Chinese narration. Authored Pinyin and tone guidance connect each sound to the words and characters you are learning.</p>
+<a class="jump" href="#tone-lab">Explore tone pairs&nbsp; →</a>
+<p class="hero-note">Visual examples on this page; narration is in the app.</p>
+</section>
+<section id="tone-lab" aria-labelledby="tone-lab-title">
+<div class="lab-head">
+<div><h2 id="tone-lab-title">Tone Lab · Pair contours</h2><p id="tone-current" class="lab-caption" aria-live="polite">Spoken readings shown</p></div>
+<button type="button" id="tone-mode" aria-controls="tone-examples" aria-pressed="true" hidden>Spoken tones</button>
+</div>
+<div id="tone-examples">
+<!-- TONE_STUDIO_BEGIN -->
+<article class="studio-card" data-example="neutral"><p class="tile-kicker">PAIR 01</p><h3 lang="zh-Hans">妈妈</h3><p class="pair-reading" lang="zh-Latn-pinyin" data-spoken="mā ma" data-citation="mā mā">mā ma</p><span class="tone-rail" data-mode="spoken"><span class="tone-chip tone-chip-1" role="img" aria-label="Spoken: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-5" role="img" aria-label="Spoken: Neutral">N<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="3" fill="currentColor"/></svg></span></span><span class="tone-rail" data-mode="citation" hidden><span class="tone-chip tone-chip-1" role="img" aria-label="Dictionary: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-1" role="img" aria-label="Dictionary: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><p class="pair-meaning">Mother: the second syllable is explicitly neutral.</p></article>
+<article class="studio-card" data-example="greeting"><p class="tile-kicker">PAIR 02</p><h3 lang="zh-Hans">你好</h3><p class="pair-reading" lang="zh-Latn-pinyin" data-spoken="ní hǎo" data-citation="nǐ hǎo">ní hǎo</p><span class="tone-rail" data-mode="spoken"><span class="tone-chip tone-chip-2" role="img" aria-label="Spoken: tone 2, rising">2<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 21C13 21 20 6 29 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-3" role="img" aria-label="Spoken: tone 3, dipping">3<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 10C11 10 11 23 17 23S24 10 29 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><span class="tone-rail" data-mode="citation" hidden><span class="tone-chip tone-chip-3" role="img" aria-label="Dictionary: tone 3, dipping">3<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 10C11 10 11 23 17 23S24 10 29 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-3" role="img" aria-label="Dictionary: tone 3, dipping">3<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 10C11 10 11 23 17 23S24 10 29 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><p class="pair-meaning">Hello.</p></article>
+<article class="studio-card" data-example="one-day"><p class="tile-kicker">PAIR 03</p><h3 lang="zh-Hans">一天</h3><p class="pair-reading" lang="zh-Latn-pinyin" data-spoken="yì tiān" data-citation="yī tiān">yì tiān</p><span class="tone-rail" data-mode="spoken"><span class="tone-chip tone-chip-4" role="img" aria-label="Spoken: tone 4, falling">4<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6C14 6 21 21 29 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-1" role="img" aria-label="Spoken: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><span class="tone-rail" data-mode="citation" hidden><span class="tone-chip tone-chip-1" role="img" aria-label="Dictionary: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-1" role="img" aria-label="Dictionary: tone 1, high level">1<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><p class="pair-meaning">One day: one before a first tone.</p></article>
+<article class="studio-card" data-example="negation"><p class="tile-kicker">PAIR 04</p><h3 lang="zh-Hans">不是</h3><p class="pair-reading" lang="zh-Latn-pinyin" data-spoken="bú shì" data-citation="bù shì">bú shì</p><span class="tone-rail" data-mode="spoken"><span class="tone-chip tone-chip-2" role="img" aria-label="Spoken: tone 2, rising">2<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 21C13 21 20 6 29 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-4" role="img" aria-label="Spoken: tone 4, falling">4<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6C14 6 21 21 29 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><span class="tone-rail" data-mode="citation" hidden><span class="tone-chip tone-chip-4" role="img" aria-label="Dictionary: tone 4, falling">4<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6C14 6 21 21 29 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tone-chip tone-chip-4" role="img" aria-label="Dictionary: tone 4, falling">4<svg viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M3 6C14 6 21 21 29 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><p class="pair-meaning">Is not: a fourth tone before a fourth tone.</p></article>
+<!-- TONE_STUDIO_END -->
+</div>
+<p class="lab-caption">Numbers and shapes are guides, not an audio trace. N denotes a neutral reading.</p>
+</section>
+</div>
+<div class="lower">
+<section class="band" id="stroke-studio" aria-labelledby="stroke-title">
+<div class="trace-panel">
+<span class="trace-guide" lang="zh-Hans" aria-hidden="true">字</span>
+<div><h2 id="stroke-title">Write characters the right way</h2>
+<p>Stroke-order animation, guided tracing, then writing from memory — three assistance levels that fade as you improve, powered by real stroke data. Works with your finger or Apple Pencil.</p></div>
+</div>
+</section>
+<section class="band" id="curriculum" aria-labelledby="curriculum-title">
+<h2 id="curriculum-title">A curriculum, not a card deck</h2>
+<ol class="course-map" aria-label="Curriculum levels, not personal progress">
+<li>HSK 1</li><li>HSK 2</li><li>HSK 3</li><li>HSK 4</li><li>HSK 5</li><li>HSK 6</li>
+</ol>
+<p>Follow 535 structured lessons across HSK levels 1–6, with more than 5,000 reading, vocabulary, sentence-building, quiz, and writing exercises. The seven-day Pinyin bootcamp never locks you out for missing a day.</p>
+</section>
+</div>
+<section class="band" id="privacy-info" aria-labelledby="privacy-title">
+<h2 id="privacy-title">Private by design</h2>
+<p>No account. No ads. No tracking. Version 1.0 contains no speaking or recording lessons, and learning progress lives only on your device. Every included lesson is free and works offline after installation. Optional Explore loads public pictures and linked dictionary entries online; see our <a href="privacy.html">privacy policy</a> for connection and request-data handling.</p>
+<nav class="sc-nav" aria-label="Help and legal"><a href="terms.html">Terms of Use</a><a href="support.html">Support</a></nav>
+</section>
+<footer>
+<p>© 2026 LIPAI WANG · <a href="mailto:williamjiaminus@gmail.com">williamjiaminus@gmail.com</a></p>
+<p>"Simple Chinese" is an independent app. HSK level alignment is provided for guidance; this app is not affiliated with or endorsed by the HSK test authorities.</p>
+</footer>
+</main>
+<script src="home-tone.js" defer></script>
 </body>
 </html>
