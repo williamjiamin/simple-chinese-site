@@ -1,12 +1,20 @@
 :root {
+  color-scheme: light;
   --ivory: #f7f4ec;
+  --bg: #f7f4ec;
   --paper: #fcfaf4;
   --ink: #1c1e1b;
   --soft: #4e534d;
+  --muted: #4e534d;
   --celadon: #3d6b5b;
+  --accent: #3d6b5b;
   --sage: #dce7e1;
   --cinnabar: #b84a39;
   --stone: #dfd8cc;
+  --tone-1: #a02e2a;
+  --tone-2: #855006;
+  --tone-3: #236337;
+  --tone-4: #245396;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,7 +23,10 @@ body {
   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--ivory);
+  overflow-wrap: anywhere;
 }
+
+:focus-visible { outline: 3px solid var(--tone-4); outline-offset: 3px; }
 
 .sheet {
   width: min(1160px, calc(100% - 40px));
@@ -65,10 +76,22 @@ main:not(.studio-grid) {
   font-size: .95rem;
 }
 
-nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: .94rem; }
-nav a { color: var(--soft); text-decoration: none; font-weight: 500; }
-nav a:hover { color: var(--celadon); }
-a { color: var(--celadon); }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: .94rem; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+nav a:hover { color: var(--celadon); background: var(--sage); }
+nav a[data-practice] { background: var(--celadon); color: #fff; padding: 4px 12px; }
+nav a[data-practice]:hover { background: var(--ink); color: #fff; }
+a { color: var(--celadon); text-decoration-thickness: .09em; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .17em; }
 
 .badge {
   display: inline-block;
@@ -106,7 +129,10 @@ h1 {
 
 .celadon { color: var(--celadon); }
 .tone { display: inline-block; font-weight: 700; }
-.t1, .t4 { color: inherit; }
+.t1 { color: var(--tone-1); }
+.t2 { color: var(--tone-2); }
+.t3 { color: var(--tone-3); }
+.t4 { color: var(--tone-4); }
 
 .tagline {
   color: var(--soft);
@@ -241,4 +267,14 @@ footer p { margin: 4px 0; }
 @media (max-width: 580px) {
   .sheet { width: 100%; margin: 0; border: 0; border-radius: 0; }
   .tone-grid, .studio-lower { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) {
+  .tone, .badge { color: CanvasText; }
+  nav a { border-color: LinkText; }
+  :focus-visible { outline-color: Highlight; }
+}
+@media print {
+  main { max-width: none; padding: 0; margin: 0; border: none; }
+  body, main { color: black; background: white; }
+  nav a { min-height: 0; padding: 0; border: none; }
 }

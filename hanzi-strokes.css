@@ -1,0 +1,19 @@
+#practice { padding-block: 1.1rem; margin-block: 1rem; border-block: 1px solid #bfd2ca; }
+#practice button { background: #fff; color: #134135; border: 1px solid #598074; border-radius: .55rem; padding: .48rem .75rem; margin: .25rem .15rem; font: inherit; cursor: pointer; min-width: 46px; min-height: 46px; }
+#models button { font-size: 1.3rem; }
+#practice button:hover:enabled, #practice [aria-pressed="true"] { background: #154839; color: white; }
+#practice button:focus-visible { outline: 3px solid #185181; outline-offset: 2px; }
+#practice button:disabled { background: #edf0ef; color: #54665f; cursor: default; }
+#cue { min-height: 3.4em; font-weight: 650; }
+#pad { display: block; width: min(100%, 20rem); aspect-ratio: 1; margin: auto; background: #fffcf6; border: 1px solid #947660; border-radius: .35rem; touch-action: none; cursor: crosshair; }
+.writing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; align-items: center; }
+#pad path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.grid { stroke: #dfcdbd; stroke-dasharray: 2 1; stroke-width: .55; }
+#guide { stroke: #968776; stroke-width: 4; fill: #a43c14; }
+#guide .current { stroke: #b1602d; }
+#guide circle { fill: #792610; stroke: #fffcf6; stroke-width: .65; }
+#ink { stroke: #0d4539; stroke-width: 3.3; }
+#practice .small { font-size: .94rem; }
+#key { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap: 1rem; }
+#key li { border-top: 1px solid #b4c7bf; padding-top: .5rem; }
+#key b { font-size: 2rem; margin-right: .5rem; color: #194635; }
