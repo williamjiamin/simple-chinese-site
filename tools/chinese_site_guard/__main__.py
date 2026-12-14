@@ -10,17 +10,32 @@ from pathlib import Path
 import sys
 import tempfile
 
-from .display import load_payload, normalize_bytes, render_html
+from .display import MAX_DATA_BYTES, MAX_SOURCE_BYTES, load_payload, normalize_bytes, render_html
 from .flags import KILL_SWITCH, is_enabled
 from .html_audit import audit_site
 
 
-def write_output(path: Path, data: bytes, *, source: Path | None = None, force: bool = False) -> None:
+def _read_bounded(path: Path, limit: int, kind: str) -> bytes:
+    """Stop at one excess byte, including when file size changes during read."""
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"{kind} exceeds {limit} bytes")
+    return data
+
+
+def write_output(path: Path, data: bytes, *, source: Path | None = None,
+                 phrases: Path | None = None, force: bool = False) -> None:
     path = path.absolute()
     if any(part.is_symlink() for part in [path, *path.parents]):
         raise ValueError("output paths may not contain symlinks")
-    if source is not None and (path.resolve() == source.resolve() or (path.exists() and os.path.samefile(path, source))):
-        raise ValueError("output must differ from input; original files are preserved")
+    for item in (source, phrases):
+        if item is None:
+            continue
+        if path.resolve() == item.resolve() or (
+            path.exists() and item.exists() and os.path.samefile(path, item)
+        ):
+            raise ValueError("output must differ from input; original files are preserved")
     if path.exists() and not force:
         raise ValueError("output already exists; use --force for a deliberate replacement")
     if not path.parent.is_dir():
@@ -31,7 +46,12 @@ def write_output(path: Path, data: bytes, *, source: Path | None = None, force: 
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(staging, path)
+        if force:
+            os.replace(staging, path)
+        else:
+            # Publish only if still absent. On a filesystem without hardlinks,
+            # fail closed rather than falling back to a clobbering rename.
+            os.link(staging, path)
     finally:
         Path(staging).unlink(missing_ok=True)
 
@@ -79,14 +99,16 @@ def main(argv: list[str] | None = None) -> int:
                 write_output(args.report, encoded, force=args.force)
             sys.stdout.buffer.write(encoded)
             return 0 if result["ok"] else 1
-        original = args.input.read_bytes()
+        original = (_read_bounded(args.input, MAX_SOURCE_BYTES, "HTML input")
+                    if active and args.command == "render" else args.input.read_bytes())
         if args.command == "normalize":
             output = normalize_bytes(original, enabled=active)
         else:
             # A disabled adapter does not even open the optional phrase file.
-            payload = load_payload(args.phrases.read_bytes()) if active else None
+            payload = load_payload(_read_bounded(args.phrases, MAX_DATA_BYTES, "phrase file")) if active else None
             output = render_html(original, payload, enabled=active)
-        write_output(args.output, output, source=args.input, force=args.force)
+        write_output(args.output, output, source=args.input,
+                     phrases=getattr(args, "phrases", None), force=args.force)
         print(json.dumps({"ok": True, "enabled": active, "changed": output != original,
                           "bytes": len(output), "sha256": hashlib.sha256(output).hexdigest()}, sort_keys=True))
         return 0

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanzi stroke order: one, two, three and ten | Simple Chinese</title>
+<meta name="description" content="Read the stroke order for four Chinese numbers, draw over a guide, then hide it and write from memory.">
+<link rel="canonical" href="https://williamjiamin.github.io/simple-chinese-site/hanzi-strokes.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hanzi-strokes.css">
+<script src="hanzi-strokes.js" defer></script>
+</head>
+<body>
+<main>
+<a href="index.html">Simple Chinese</a>
+<h1>Write one, two, three and ten</h1>
+<p class="tagline">Use the same horizontal stroke four ways. Start on the left and move right. For a vertical stroke, start at the top.</p>
+<section id="practice" hidden aria-label="Stroke practice">
+  <div id="models" role="group" aria-label="Choose a number"></div>
+  <p id="cue" role="status"></p>
+  <div class="writing">
+    <svg id="pad" viewBox="0 0 100 100" role="img" aria-label="Practice square. Use the step buttons or trace by hand.">
+      <path class="grid" d="M0 0L100 100 M100 0L0 100 M50 0V100 M0 50H100"></path>
+      <g id="guide"></g>
+      <g id="ink"></g>
+    </svg>
+    <div>
+      <p>Step through the model or draw on the square. Hide the guide, then bring it back to compare.</p>
+      <button type="button" id="step">Next stroke</button>
+      <button type="button" id="memory">Hide guide</button>
+      <button type="button" id="undo">Undo ink</button>
+      <button type="button" id="clear">Clear ink</button>
+      <p class="small">Self-check only. Keep up to 60 strokes. Ink clears when you switch numbers or reload.</p>
+    </div>
+  </div>
+</section>
+<h2>Stroke order at a glance</h2>
+<p>Read the rows from top to bottom. Notice which line is longest before you write.</p>
+<ol id="key">
+<li data-lines="13,50,87,50"><b lang="zh-Hans">一</b> <span lang="zh-Latn-pinyin">yī</span> · one<br>One horizontal across the middle.</li>
+<li data-lines="25,31,75,31 12,70,88,70"><b lang="zh-Hans">二</b> <span lang="zh-Latn-pinyin">èr</span> · two<br>Top first, then a longer line below.</li>
+<li data-lines="22,22,78,22 31,49,69,49 10,78,90,78"><b lang="zh-Hans">三</b> <span lang="zh-Latn-pinyin">sān</span> · three<br>Top, middle, bottom. The middle line is shortest and the last one longest.</li>
+<li data-lines="12,43,88,43 50,10,50,90"><b lang="zh-Hans">十</b> <span lang="zh-Latn-pinyin">shí</span> · ten<br>Horizontal first, then a vertical through it.</li>
+</ol>
+<footer><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
