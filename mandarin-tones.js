@@ -3,13 +3,10 @@
   const cards = Array.from(document.querySelectorAll(".pairs article"));
   // Only explicit marks on the authored Pinyin qualify. The answer
   // stays under the existing disclosure; hovering cannot reveal it.
-  const shapes = [
-    ["level", "M2 3H29"], ["rising", "M2 13C12 13 21 3 29 3"],
-    ["dipping", "M2 5C6 5 7 13 14 13S22 5 29 3"],
-    ["falling", "M2 3C12 3 21 13 29 13"]
-  ];
+  const shapes = ["level", "rising", "dipping", "falling"];
+  const cadence = globalThis.SimpleChineseCadence;
   function cue(row, label) {
-    if (!row) return;
+    if (!row || !cadence) return;
     const pair = row.textContent.trim().normalize("NFD").split(/\s+/u);
     const digits = pair.map(s => {
       const accents = s.match(/[\u0304\u0301\u030c\u0300]/gu);
@@ -20,7 +17,7 @@
     const pill = document.createElement("span");
     pill.className = "pair-spark";
     pill.setAttribute("role", "img");
-    pill.setAttribute("aria-label", label + ": " + digits.map(i => (i + 1) + " " + shapes[i][0]).join(", "));
+    pill.setAttribute("aria-label", label + ": " + digits.map(i => (i + 1) + " " + shapes[i]).join(", "));
     const ns = "http://www.w3.org/2000/svg";
     for (const i of digits) {
       const num = document.createElement("b");
@@ -29,9 +26,7 @@
       line.setAttribute("aria-hidden", "true");
       line.setAttribute("focusable", "false");
       line.setAttribute("viewBox", "0 0 32 16");
-      const curve = document.createElementNS(ns, "path");
-      curve.setAttribute("d", shapes[i][1]);
-      line.append(curve);
+      cadence.draw(line, i + 1);
       num.append(line);
       pill.append(num);
     }
