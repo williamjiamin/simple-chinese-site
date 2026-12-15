@@ -280,3 +280,14 @@
 .sound-links { flex: 1 0 100%; margin: .55rem 0; font: 500 .9rem/1.55 system-ui,sans-serif; }
 .sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #174839; text-underline-offset: 4px; }
 .sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Leave the two sets of authored tone chips and the reading switch intact. */
+.sc-home #tone-examples .tone-rail:not([hidden]) { background: #39291c; }
+.sc-home #tone-examples article:is(:hover,:focus-within) .tone-rail:not([hidden]) {
+  box-shadow: 0 0 0 2px #e59839;
+}
+.sc-home #tone-examples .tone-chip svg path { stroke-width: 2.6; }
+.sc-home #tone-examples h3 { font-weight: 700; }
+@media (prefers-color-scheme: light) {
+  .sc-home #tone-examples h3 { color: #281d16; }
+}
