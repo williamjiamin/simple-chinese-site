@@ -302,12 +302,71 @@
       "start": 0,
       "end": 2
     }
-  }
+  },
+  "contrasts": [
+    [
+      "ma1",
+      "ma2"
+    ],
+    [
+      "ma1",
+      "ma3"
+    ],
+    [
+      "ma1",
+      "ma4"
+    ],
+    [
+      "ma2",
+      "ma3"
+    ],
+    [
+      "ma2",
+      "ma4"
+    ],
+    [
+      "ma3",
+      "ma4"
+    ]
+  ]
 };
   // END_DATA
   const $ = selector => document.querySelector(selector);
   const lab = $("#tone-lab"), opening = $(".opening"), lower = $(".lower");
   if (!lab || !opening || !lower || !$("#tone-mode")) return;
+  // Generated in one pass; a partially updated file must not read a different
+  // phrase than the visible fallback. Keep the four static cards if stale.
+  function matchesDeck() {
+    try {
+      const ids = deck.contours.map(([, key]) => key);
+      const expected = ids.flatMap((a, i) => ids.slice(i + 1).map(b => [a, b]));
+      if (deck.version !== 1 || deck.units !== "syllable-index,start-inclusive,end-exclusive" ||
+          deck.repeat !== 3 || !Number.isInteger(deck.gapMs) || deck.gapMs < 250 || deck.gapMs > 2000 ||
+          ids.join(",") !== "ma1,ma2,ma3,ma4" || deck.pairs.join(",") !== "neutral,greeting,one-day,negation" ||
+          JSON.stringify(expected) !== JSON.stringify(deck.contrasts)) return false;
+      const keys = ids.concat(deck.pairs, deck.bridges.map(item => item.id));
+      if (new Set(keys).size !== keys.length || Object.keys(deck.cues).length !== keys.length) return false;
+      for (const key of keys) {
+        const c = deck.cues[key], n = Array.from(c.hanzi).length;
+        if (c.start !== 0 || c.end !== n || n < 1 || n > 8 ||
+            c.reading.length !== n || c.tones.length !== n ||
+            !c.reading.every(s => /^[a-zü]+[1-5]$/.test(s)) ||
+            !c.tones.every(t => Number.isInteger(t) && t >= 1 && t <= 5) ||
+            c.spoken.split(" ").length !== n || c.citation.split(" ").length !== n) return false;
+      }
+      return deck.contours.every(([hanzi, key], i) => {
+        const cue = deck.cues[key];
+        return cue.hanzi === hanzi && cue.reading[0] === key && cue.tones[0] === i + 1;
+      }) && deck.bridges.every(g => deck.cues[g.id].hanzi === g.word) &&
+        deck.pairs.every(key => {
+          const card = $('[data-example="' + key + '"]'), c = deck.cues[key];
+          const row = card.querySelector(".pair-reading").dataset;
+          return card.querySelector("h3").textContent === c.hanzi && c.spoken === row.spoken &&
+            c.citation === row.citation;
+        });
+    } catch { return false; }
+  }
+  if (!matchesDeck()) return;
   const node = (tag, cls = "", text = "", lang = "") => {
     const el = document.createElement(tag);
     el.className = cls;
@@ -343,87 +402,147 @@
   status.setAttribute("role", "status");
   status.id = "audio-availability";
   const tip = node("p", "lab-caption");
-  const players = [];
-  const synth = window.speechSynthesis;
+  const players = new Set();
+  let synth;
+  try { synth = window.speechSynthesis; } catch { /* Speech API is optional. */ }
   const local = () => {
     try {
       return synth && window.SpeechSynthesisUtterance && synth.getVoices().find(v =>
         v.localService === true && /^(zh|cmn)([-_]Hans)?[-_](CN|SG)$/i.test(v.lang));
     } catch { return null; }
   };
+  // Tick = one whole utterance. No fabricated syllable times or split sandhi.
+  // A drag selects a new start; only a deliberate Play action queues speech.
   let active = null, timer, serial = 0;
-  function stop(message = "") {
+  function stop(message = "", phase = "Stopped") {
     serial++;
     clearTimeout(timer);
-    if (active) {
-      active.textContent = active.dataset.idle;
-      active.setAttribute("aria-label", active.dataset.label);
-      active.removeAttribute("data-playing");
-      active = null;
-      synth.cancel();
+    const previous = active;
+    active = null;
+    if (previous) {
+      previous.reset(phase);
+      try { synth.cancel(); } catch { /* Keep the stale callbacks invalid. */ }
     }
     status.textContent = message;
   }
   function refresh() {
     const voice = local();
     players.forEach(el => { el.disabled = !voice; });
-    tip.textContent = voice ? "3× repeats the entire word. Press again or Escape to stop." :
-      "To repeat a word, install a local Mandarin voice.";
+    tip.textContent = voice ? "Each tick is one whole reading. Move to a tick, then press Play. Press again or Escape to stop." :
+      "Audio needs an installed Mandarin voice. You can still compare the readings.";
     if (!voice) stop("Audio needs a local Mandarin voice. The diagrams work without one.");
     else if (!active) status.textContent = "Local voice · listening aid only. Press again to stop.";
   }
-  function play(key, count) {
-    const cue = deck.cues[key];
-    const idle = count === 1 ? "▶" : "▶ " + count + "×";
-    const btn = button(idle, "cue", () => {
-      if (active === btn) { stop("Stopped."); return; }
+  function transport(keys, count, options = {}) {
+    const contrast = keys.length === 2;
+    const steps = Array.from({ length: count }, (_, i) => keys.map((key, j) => ({
+      key, pass: i + 1, side: contrast ? "AB"[j] : "", cue: deck.cues[key]
+    }))).flat();
+    const name = keys.map(key => deck.cues[key].hanzi).join(" then ");
+    const idle = contrast ? "Play A then B · 3×" : count === 1 ? "" : count + "×";
+    const btn = button(idle, contrast ? "listen-step" : "cue", start);
+    const scrub = node("div", "scrub");
+    const slider = node("input");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = steps.length - 1;
+    slider.step = 1;
+    slider.setAttribute("aria-label", "Choose a reading for " + name);
+    const readout = node("span", "reading-state");
+    readout.setAttribute("role", "status");
+    scrub.append(slider, readout);
+    btn.setAttribute("aria-describedby", status.id);
+    btn.dataset.cue = keys.join("-");
+    btn.dataset.start = steps[0].cue.start;
+    btn.dataset.end = steps[0].cue.end;
+    players.add(btn);
+    let index = 0;
+    const control = { btn, scrub, select, reset };
+    function draw(i, phase) {
+      index = i;
+      const { side, pass, cue } = steps[i];
+      slider.value = i;
+      const label = [side, cue.hanzi, cue.spoken, pass + " / " + count].filter(Boolean).join(" · ");
+      slider.setAttribute("aria-valuetext", label);
+      readout.textContent = phase + " · " + label;
+      options.highlight?.(side, phase);
+      const playing = active === control;
+      if (playing) {
+        btn.dataset.playing = "yes";
+        btn.textContent = contrast ? "Stop" : "";
+        btn.setAttribute("aria-label", "Stop " + name);
+      } else {
+        btn.removeAttribute("data-playing");
+        btn.textContent = i ? (contrast ? "Play from here" : (count - i) + "×") : idle;
+        const suffix = count === 1 ? " once" : i ? " from " + label : " three times";
+        btn.setAttribute("aria-label", "Play " + name + suffix);
+      }
+    }
+    function reset(phase) {
+      draw(phase === "Unavailable" ? index : 0, phase === "Finished" ? "Replay" : phase);
+    }
+    function select(i) {
+      if (!Number.isInteger(i) || i < 0 || i >= steps.length) return;
+      if (active) stop("Stopped.");
+      draw(i, "Selected");
+    }
+    slider.addEventListener("input", () => select(slider.valueAsNumber));
+    function start() {
+      if (active === control) { stop("Stopped."); return; }
       stop();
       if (!local()) { refresh(); return; }
       const ticket = serial;
-      active = btn;
-      btn.dataset.playing = "yes";
-      btn.textContent = "■";
-      btn.setAttribute("aria-label", "Stop " + cue.hanzi);
-      const speak = n => {
+      active = control;
+      function speak(i) {
         if (ticket !== serial) return;
         const voice = local();
         if (!voice) { refresh(); return; }
+        const { cue, pass, side } = steps[i];
         const segment = Array.from(cue.hanzi).slice(cue.start, cue.end).join("");
-        const utterance = new SpeechSynthesisUtterance(segment);
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-        utterance.rate = 0.85;
-        status.textContent = "Playing " + cue.hanzi + " · " + n + " of " + count;
+        let settled = false;
         const fail = () => {
-          if (ticket === serial) stop("Audio unavailable. Try another installed Mandarin voice.");
+          if (ticket !== serial || settled) return;
+          settled = true;
+          stop("Audio unavailable. Try another installed Mandarin voice.", "Unavailable");
         };
-        utterance.onerror = fail;
-        utterance.onend = () => {
-          if (ticket !== serial) return;
-          clearTimeout(timer);
-          if (n === count) stop("Finished " + cue.hanzi + ".");
-          else timer = setTimeout(() => speak(n + 1), deck.gapMs);
-        };
-        timer = setTimeout(fail, 15000);
-        try { synth.speak(utterance); } catch { fail(); }
-      };
-      speak(1);
-    });
-    btn.dataset.idle = idle;
-    btn.dataset.label = "Play " + cue.hanzi + (count === 1 ? " once" : " three times");
-    btn.setAttribute("aria-label", btn.dataset.label);
-    btn.setAttribute("aria-describedby", status.id);
-    btn.dataset.cue = key;
-    btn.dataset.start = cue.start;
-    btn.dataset.end = cue.end;
-    players.push(btn);
-    return btn;
+        draw(i, "Queued");
+        try {
+          const utterance = new SpeechSynthesisUtterance(segment);
+          utterance.voice = voice;
+          if (utterance.voice !== voice || !utterance.voice.localService) { fail(); return; }
+          utterance.lang = voice.lang;
+          utterance.rate = 0.85;
+          utterance.onstart = () => {
+            if (ticket !== serial || settled) return;
+            draw(i, "Playing");
+            status.textContent = ["Playing", side, segment, pass + " of " + count].filter(Boolean).join(" · ");
+          };
+          utterance.onerror = fail;
+          utterance.onend = () => {
+            if (ticket !== serial || settled) return;
+            settled = true;
+            clearTimeout(timer);
+            if (i + 1 === steps.length) stop("Finished " + name + ".", "Finished");
+            else {
+              draw(i, "Gap");
+              status.textContent = "Gap between readings.";
+              timer = setTimeout(() => speak(i + 1), deck.gapMs);
+            }
+          };
+          timer = setTimeout(fail, 15000);
+          synth.speak(utterance);
+        } catch { fail(); }
+      }
+      speak(index);
+    }
+    draw(0, "Selected");
+    return control;
   }
+  function play(key, count) { return transport([key], count).btn; }
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   window.addEventListener("pagehide", () => stop());
   window.addEventListener("pageshow", refresh);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && active) stop("Stopped."); });
-
   const lines = ["M3 9H77", "M3 30C35 30 49 5 77 5", "M3 10C21 10 21 30 36 30S58 6 77 6", "M3 6C34 6 51 30 77 30"];
   deck.contours.forEach(([hanzi,,meaning,label], i) => {
     const key = "ma" + (i + 1);
@@ -437,7 +556,8 @@
     svg.setAttribute("aria-hidden", "true");
     path.setAttribute("d", lines[i]);
     svg.append(path);
-    graph.append(svg, node("span", "", (i + 1) + " · " + label));
+    const ordinal = ["1st", "2nd", "3rd", "4th"][i];
+    graph.append(svg, node("span", "", ordinal + " Tone (" + label + ")"));
     card.append(head, node("span", "sense", meaning), graph, play(key, 1));
     sounds.append(card);
   });
@@ -445,8 +565,21 @@
   opening.after(lab);
   opening.append(stage);
   stage.append(studio, lower);
-  $(".path-line").textContent += " → SENTENCE";
-  $(".hero .tagline").textContent = "Follow one sound into a word, then a sentence. Practise 535 structured lessons across HSK levels 1–6, from Pinyin and handwriting to a short bridge into Classical Chinese.";
+  $(".path-line").textContent = "SOUND → PĪNYĪN → TONE → CHARACTER → SENTENCE";
+  const nav = $(".mast .sc-nav");
+  const more = node("nav", "sc-nav more-study");
+  more.setAttribute("aria-label", "More practice");
+  for (const anchor of [...nav.querySelectorAll("a")]) {
+    if (["mandarin-tones.html", "hanzi-strokes.html", "hsk-bridge.html"].includes(anchor.getAttribute("href"))) {
+      more.append(anchor);
+    }
+  }
+
+  const badge = $(".mast .badge");
+  const edition = node("div", "edition");
+  badge.replaceWith(edition);
+  edition.append(badge, node("span", "", "Version 1.0 · Offline lessons"));
+  $(".hero .tagline").textContent = "Follow one sound into a word, then a sentence. Explore 535 lessons across HSK levels 1–6, including vocabulary, handwriting and a bridge to Classical Chinese. Practise offline in the app, at your own pace.";
   const boot = $("#bootcamp");
   const about = boot.nextElementSibling;
   const info = node("details", "boot-info");
@@ -454,26 +587,38 @@
   boot.replaceWith(info);
   info.id = "bootcamp";
   const jump = $(".hero .jump");
-  jump.textContent = "Practise tone pairs →";
+  jump.textContent = "Start tone-pair practice  →";
   $(".hero-note").textContent = "No account required. No recording.";
   const privateNote = node("div", "privacy-preview");
   privateNote.append(node("strong", "", "Private by design"),
-    node("p", "", "Study offline in the app. Progress stays on your device."));
-  $(".hero").append(privateNote, info);
+    node("p", "", "No tracking. No ads. No account. All 535 lessons run locally in the app."));
+  $(".hero").append(privateNote);
+
   $("#stroke-title").textContent = "Stroke Studio · Character tracing";
   const trace = $(".trace-guide");
-  trace.textContent = "永";
+  trace.replaceChildren(node("span", "trace-ink", "永"));
   ["1","2","3","4","5"].forEach(n => trace.append(node("i", "", n)));
   const traceBody = $(".trace-panel div");
+  const guide = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  guide.setAttribute("viewBox", "0 0 100 100");
+  const marks = ["M0 0L100 100M0 100L100 0", "M46 10Q61 14 61 25l-2-3m2 3 2-4",
+    "M31 26l11 0-3-2m3 2-3 2", "M20 41l15-3-3-1.5m3 1.5-2 2.5",
+    "M79 35q-5 10-15 14l2-3m-2 3h3", "M60 62Q65 94 43 90l4-2m-4 2 3 2"];
+  marks.forEach(d => {
+    const path = document.createElementNS(guide.namespaceURI, "path");
+    path.setAttribute("d", d);
+    guide.append(path);
+  });
+  trace.prepend(guide);
   traceBody.querySelector("p").lang = "en";
   traceBody.querySelector("p").replaceChildren(zh("永"), " · eternity");
-  traceBody.append(link("Open Stroke Pad", "hanzi-strokes.html"));
-  $("#curriculum-title").textContent = "Curriculum · HSK 1–6";
+  traceBody.querySelector("p").append(link("Open Stroke Pad", "hanzi-strokes.html"));
+  $("#curriculum-title").textContent = "Curriculum architecture · HSK 1–6";
   const course = $(".course-map");
   const courseText = $("#curriculum p");
   course.before(node("p", "track-hint", "535 lessons · Classical Chinese bridge"));
   courseText.textContent = "5,000+ reading and writing exercises";
-  $("#curriculum").append(link("Explore HSK 3–4", "hsk-bridge.html"));
+  courseText.append(" · ", link("HSK 3–4", "hsk-bridge.html"));
 
   function colour(row, readings, digits) {
     row.replaceChildren();
@@ -493,15 +638,17 @@
       const digits = spoken ? cue.tones : cue.reading.map(s => Number(s.slice(-1)) || 5);
       colour(row, spoken ? row.dataset.spoken : row.dataset.citation, digits);
       card.querySelector(".cue").hidden = !spoken;
+      card.querySelector(".scrub").hidden = !spoken;
     });
   }
   deck.pairs.forEach(key => {
     const card = $('[data-example="' + key + '"]');
-    card.append(play(key, deck.repeat));
+    const player = transport([key], deck.repeat);
+    card.append(player.btn, player.scrub);
   });
   $("#tone-mode").addEventListener("click", () => { stop(); updatePairs(); refresh(); });
   updatePairs();
-  lab.append(tip);
+  lab.append(tip, more, info);
   // Export only the approved study fixture, never text scraped from the page,
   // the current speech state, or a learner's activity. Keep the generated block intact.
   function mountToneDeck() {
@@ -622,6 +769,51 @@
     update();
   }
   mountToneDeck();
+  const compare = node("section", "compare");
+  const compareTitle = node("h2", "", "Same sound, different tone");
+  compareTitle.id = "contrast-title";
+  compare.setAttribute("aria-labelledby", compareTitle.id);
+  const picker = node("select");
+  picker.setAttribute("aria-label", "Choose two tones to compare");
+  deck.contrasts.forEach(([left, right], index) => {
+    const a = deck.cues[left], b = deck.cues[right];
+    const option = node("option", "", a.spoken + " / " + b.spoken + "  ·  " + a.tones[0] + " vs " + b.tones[0]);
+    option.value = index;
+    picker.append(option);
+  });
+  const compareHead = node("div", "lab-head");
+  compareHead.append(compareTitle, picker);
+  const body = node("div", "compare-body");
+  compare.append(compareHead, body,
+    node("p", "lab-caption", "A and B are separate readings. Select a side or move the bar, then press Play. No recording or grading."));
+  lab.prepend(compare);
+  function showPair() {
+    const keys = deck.contrasts[picker.selectedIndex];
+    const sides = keys.map((key, i) => {
+      const cue = deck.cues[key], n = cue.tones[0];
+      const card = button("", "side", () => player.select(i));
+      card.dataset.side = "AB"[i];
+      card.append(node("span", "side-letter", card.dataset.side), tone(cue.spoken), zh(cue.hanzi),
+        node("span", "side-detail", deck.contours[n-1][2] + " · Tone " + n));
+      return card;
+    });
+    const player = transport(keys, deck.repeat, {
+      highlight(side) {
+        sides.forEach(el => el.setAttribute("aria-pressed", String(el.dataset.side === side)));
+      }
+    });
+    player.btn.disabled = !local();
+    const controls = node("div", "listen-controls");
+    controls.append(player.scrub, player.btn);
+    body.replaceChildren(...sides, controls);
+  }
+  picker.addEventListener("change", () => {
+    if (active) stop("Stopped.");
+    const old = body.querySelector(".listen-step");
+    players.delete(old);
+    showPair();
+  });
+  showPair();
 
   const bridge = node("section", "classics");
   bridge.id = "classics";
@@ -648,8 +840,9 @@
     spoken.prepend("Spoken: ");
     const written = node("p");
     written.append("Dictionary: ", tone(cue.citation));
-    details.append(summary, parts, written, spoken, play(g.id, deck.repeat));
-    details.addEventListener("toggle", () => { if (!details.open && active && details.contains(active)) stop(); });
+    const player = transport([g.id], deck.repeat);
+    details.append(summary, parts, written, spoken, player.btn, player.scrub);
+    details.addEventListener("toggle", () => { if (!details.open && active && details.contains(active.btn)) stop(); });
     article.append(heading, now, node("p", "", g.english), details);
     rows.append(article);
   });
