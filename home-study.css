@@ -9,8 +9,20 @@
 .sc-home a { color: var(--jade); text-underline-offset: .19em; }
 .sc-home :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .sc-shell { width: min(100% - 4rem, 76rem); margin-inline: auto; }
-.sc-home .sc-nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin: 0; }
-.sc-home .sc-nav a { min-height: 44px; margin: 0; display: inline-flex; align-items: center; color: var(--ink); }
+.sc-home .sc-nav {
+  display: flex;
+  gap: .25rem .75rem;
+  align-items: center;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.sc-home .sc-nav a:focus-visible { outline-offset: -3px; }
+.sc-home .sc-nav a { flex: none; min-width: 44px; white-space: nowrap; min-height: 44px; margin: 0; display: inline-flex; align-items: center; color: var(--ink); }
 .sc-home .mast { border-bottom: 1px solid var(--stone); }
 .sc-home .mast-layout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1.3rem; padding-block: .9rem; }
 .sc-home .brand { font: bold 1.25rem/1.15 Georgia, serif; display: flex; align-items: center; gap: .55rem; }
@@ -28,8 +40,8 @@
 .sc-home .lab-head { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: end; justify-content: space-between; margin-bottom: .75rem; }
 .sc-home .lab-head h2 { margin: 0; color: var(--ink); font: 700 1.45rem/1.15 Georgia, serif; }
 .sc-home .lab-caption { color: var(--quiet); font-size: .86rem; margin: .23rem 0 0; }
-.sc-home #tone-mode { min-height: 44px; border: 1px solid var(--jade); background: var(--panel); color: var(--jade); border-radius: .55rem; padding: .44rem .82rem; font: 680 .9rem/1.25 system-ui, sans-serif; cursor: pointer; }
-.sc-home #tone-mode[aria-pressed="true"] { background: var(--jade-soft); color: #26463b; }
+.sc-home #tone-mode { min-height: 44px; border: 1px solid var(--jade); background: var(--panel); color: var(--jade); border-radius: 2rem; padding: .44rem .82rem; font: 680 .9rem/1.25 system-ui, sans-serif; cursor: pointer; }
+.sc-home #tone-mode[aria-pressed="true"] { background: #1b2538; color: #fffdf5; border-color: #1b2538; }
 .sc-home #tone-examples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
 .sc-home .studio-card { padding: .72rem .9rem; background: var(--panel); border: 1px solid var(--stone); border-radius: .8rem; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .15rem .4rem; align-items: center; align-content: start; }
 .sc-home .studio-card h3 { grid-column: 1; grid-row: 2; margin: 0; font-size: clamp(1.34rem, 3vw, 1.74rem); letter-spacing: .04em; }
@@ -203,7 +215,7 @@
   margin-top: var(--study-break);
   border-radius: var(--study-radius);
   border: 1px solid #f5cc9757;
-  background: radial-gradient(ellipse at left bottom, #404048, transparent 65%), #221a14;
+  background: radial-gradient(ellipse at left bottom, #374765, transparent 65%), #1b2538;
   color: #f5f2ed;
 }
 .study-export strong { font-size: 1.05rem; }
@@ -240,4 +252,26 @@
 }
 @media (forced-colors: active) {
   .line-ready .study-export :focus-visible { outline-color: Highlight; }
+}
+
+/* The dark frame is common to all pitch pairs. Keep the authored hue, contour,
+   numeral and neutral marker so neither speech nor colour is required. */
+.sc-home #tone-examples .tone-rail:not([hidden]) {
+  padding: 4px;
+  gap: 4px;
+  background: #1b2538;
+  border-radius: .8rem;
+  align-items: center;
+}
+.sc-home #tone-examples .tone-chip {
+  width: 2rem;
+  min-height: 44px;
+  justify-content: center;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.sc-home #tone-examples .tone-chip svg { width: 1.3rem; }
+@media (forced-colors: active) {
+  .sc-home #tone-examples .tone-rail { border: 1px solid CanvasText; }
+  .sc-home #tone-mode[aria-pressed="true"] { border: 2px solid Highlight; }
 }
