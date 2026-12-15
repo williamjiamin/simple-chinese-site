@@ -16,10 +16,7 @@
   margin: 0;
   min-width: 0;
   max-width: 100%;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
 }
 .sc-home .sc-nav a:focus-visible { outline-offset: -3px; }
 .sc-home .sc-nav a { flex: none; min-width: 44px; white-space: nowrap; min-height: 44px; margin: 0; display: inline-flex; align-items: center; color: var(--ink); }
@@ -122,6 +119,14 @@
 .line-ready .cue { font: 700 .87rem/1 system-ui,sans-serif; color: #244f40; min-height: 44px; min-width: 44px; background: var(--jade-soft); border-radius: 2rem; border: 1px solid transparent; cursor: pointer; padding: .5rem .9rem; }
 .line-ready .cue:disabled { cursor: not-allowed; color: #58544a; background-color: var(--stone); }
 .line-ready .contour .cue { grid-column: 3; grid-row: 1/3; padding: 0; background: radial-gradient(circle closest-side,var(--stone) 65%,transparent 69%); }
+/* A font-independent glyph for the four single-cue contour buttons.
+   Keep the native button, accessible name, disabled and playing states. */
+.line-ready .contour .cue:not([data-playing]) { position:relative; font-size:0; }
+.line-ready .contour .cue:not([data-playing])::before {
+  content:""; width:.65rem; height:.75rem; background:currentColor; forced-color-adjust:none;
+  position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  clip-path:polygon(12% 0, 100% 50%, 12% 100%);
+}
 .line-ready .cue:enabled:hover, .line-ready .cue[data-playing] { background: var(--jade); color: white; }
 .line-ready .voice-state { min-height: 1.7rem; margin-top: .5rem; font-size: .78rem; }
 .line-ready .lower { margin-top: 1.1rem; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.25rem; }
