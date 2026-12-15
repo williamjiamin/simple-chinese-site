@@ -502,6 +502,127 @@
   $("#tone-mode").addEventListener("click", () => { stop(); updatePairs(); refresh(); });
   updatePairs();
   lab.append(tip);
+  // Export only the approved study fixture, never text scraped from the page,
+  // the current speech state, or a learner's activity. Keep the generated block intact.
+  function mountToneDeck() {
+    const tray = node("section", "study-export");
+    tray.setAttribute("aria-label", "Tone deck export");
+    const description = node("div");
+    const heading = node("strong", "", "Take the tones with you");
+    const hint = node("p");
+    description.append(heading, hint);
+    const tools = node("div", "export-tools");
+    const filter = node("label");
+    const changesOnly = node("input");
+    changesOnly.type = "checkbox";
+    filter.append(changesOnly, " Changed readings only");
+    const status = node("p", "export-status");
+    status.setAttribute("role", "status");
+    const fallback = node("textarea", "export-text");
+    fallback.hidden = true;
+    fallback.readOnly = true;
+    fallback.rows = 5;
+    fallback.setAttribute("aria-label", "Select and copy this tone deck");
+
+    function rows() {
+      const ids = Object.keys(deck.cues);
+      if (!ids.length || deck.version !== 1) throw new Error("Invalid source");
+      return ids.map(id => {
+        const cue = deck.cues[id];
+        const { hanzi, reading, citation, spoken, tones, start, end } = cue;
+        if (!/^[a-z][a-z0-9-]*$/.test(id) || !/^\p{Script=Han}+$/u.test(hanzi) ||
+            ![citation, spoken].every(value => typeof value === "string" &&
+              /^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*$/u.test(value) && value.split(" ").length === end) ||
+            start !== 0 || end !== Array.from(hanzi).length || reading.length !== end ||
+            !reading.every(s => /^[a-zü:]+[1-5]$/u.test(s)) ||
+            tones.length !== end || !tones.every(t => Number.isInteger(t) && t >= 1 && t <= 5)) {
+          throw new Error("Inconsistent source cue");
+        }
+        const citationTones = reading.map(s => Number(s.slice(-1)));
+        const changes = tones.flatMap((t, i) => t === citationTones[i] ? [] : [i]);
+        return { id, hanzi, citation, spoken, citationTones, spokenTones: tones,
+          changedIndices: changes, start, end };
+      }).filter(row => !changesOnly.checked || row.changedIndices.length);
+    }
+    function serialize(cards, csv) {
+      if (!csv) return JSON.stringify({
+        format: "mandarin-tones/1", language: "zh-Hans", sourceVersion: deck.version,
+        units: deck.units, indexBase: 0, neutralTone: 5, changesOnly: changesOnly.checked,
+        repeat: deck.repeat, gapMs: deck.gapMs, cards
+      }, null, 2) + "\n";
+      const fields = ["id", "hanzi", "citation", "spoken", "citationTones", "spokenTones",
+        "changedIndices", "start", "end"];
+      const quote = value => '"' + String(Array.isArray(value) ? value.join(" ") : value).replace(/"/g, '""') + '"';
+      return "\uFEFF" + [fields, ...cards.map(card => fields.map(key => card[key]))]
+        .map(row => row.map(quote).join(",")).join("\r\n") + "\r\n";
+    }
+    function clearCopy() {
+      fallback.value = "";
+      fallback.hidden = true;
+      status.textContent = "";
+    }
+    function offer(text, format) {
+      fallback.value = text;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      status.textContent = "Select and copy the " + format + " below.";
+    }
+    function exportAs(format) {
+      clearCopy();
+      let data;
+      try {
+        const selected = rows();
+        if (!selected.length) throw new Error("Empty deck");
+        data = serialize(selected, format === "CSV");
+      } catch {
+        status.textContent = "Check the lesson readings before exporting.";
+        return;
+      }
+      if (format === "Copy" || !("download" in document.createElement("a"))) {
+        offer(data, "JSON");
+        return;
+      }
+      try {
+        const type = format === "CSV" ? "text/csv" : "application/json";
+        const url = URL.createObjectURL(new Blob([data], { type: type + ";charset=utf-8" }));
+        const anchor = node("a");
+        anchor.href = url;
+        anchor.download = (changesOnly.checked ? "tone-changes." : "tone-deck.") + format.toLowerCase();
+        anchor.hidden = true;
+        try {
+          tray.append(anchor);
+          anchor.click();
+          status.textContent = "Download requested. If it did not start, choose Show text.";
+        } finally {
+          anchor.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
+      } catch {
+        offer(data, format);
+      }
+    }
+    function update() {
+      clearCopy();
+      try {
+        const count = rows().length;
+        hint.textContent = count + " cards · dictionary and spoken forms · on this device";
+        tools.querySelectorAll("button").forEach(b => { b.disabled = !count; });
+      } catch {
+        tools.querySelectorAll("button").forEach(b => { b.disabled = true; });
+        hint.textContent = "Export paused: check the lesson readings.";
+      }
+    }
+    changesOnly.addEventListener("change", update);
+    tools.append(filter, button("Save JSON", "", () => exportAs("JSON")),
+      button("Save CSV", "", () => exportAs("CSV")),
+      button("Show text", "", () => exportAs("Copy")));
+    tray.append(description, tools, status, fallback);
+    lab.append(tray);
+    update();
+  }
+  mountToneDeck();
+
   const bridge = node("section", "classics");
   bridge.id = "classics";
   const title = node("h2", "", "From the classics to everyday speech");
