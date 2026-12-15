@@ -60,6 +60,7 @@
 .sc-home .trace-guide { display: grid; place-items: center; width: 4.6rem; aspect-ratio: 1; border: 1px solid var(--stone); background: linear-gradient(to right, transparent 49%, var(--stone) 50%, transparent 51%), linear-gradient(to bottom, transparent 49%, var(--stone) 50%, transparent 51%); font: 2.85rem/1.2 "Noto Serif CJK SC", Georgia, serif; }
 .sc-home .course-map { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .28rem; padding: 0; margin: .65rem 0 .4rem; }
 .sc-home .course-map li { margin: 0; padding: .36rem .16rem; text-align: center; font-weight: 680; font-size: .84rem; background: #ecede1; border-top: 3px solid var(--jade); color: #2b4f43; border-radius: .17rem .17rem .38rem .38rem; }
+.sc-home .band[aria-labelledby="tone-bridge-title"],
 .sc-home #privacy-info { margin-top: 1.2rem; max-width: 50rem; }
 .sc-home footer { margin-top: 2.2rem; border-top-color: var(--stone); }
 .sc-home .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -275,3 +276,7 @@
   .sc-home #tone-examples .tone-rail { border: 1px solid CanvasText; }
   .sc-home #tone-mode[aria-pressed="true"] { border: 2px solid Highlight; }
 }
+
+.sound-links { flex: 1 0 100%; margin: .55rem 0; font: 500 .9rem/1.55 system-ui,sans-serif; }
+.sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #174839; text-underline-offset: 4px; }
+.sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
