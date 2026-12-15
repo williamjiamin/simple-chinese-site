@@ -17,3 +17,7 @@ main > a, #result-link:not([hidden]), footer a {
   min-height: 44px;
   white-space: nowrap;
 }
+
+.sound-links { flex: 1 0 100%; margin: .55rem 0; font: 500 .9rem/1.55 system-ui,sans-serif; }
+.sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #174839; text-underline-offset: 4px; }
+.sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
