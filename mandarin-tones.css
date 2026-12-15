@@ -4,8 +4,16 @@
 .pairs [lang="zh-Hans"] { display: block; font-size: 2.35rem; color: #15473a; }
 .pairs [lang="zh-Latn-pinyin"] { font-size: 1.25rem; }
 .pairs button, #review button { background: #f4fbf8; color: #144637; font: inherit; padding: .4rem 1.15rem; border: 1px solid; border-radius: 2rem; min-height: 46px; margin: .25rem .5rem .25rem 0; cursor: pointer; }
-.pairs button:hover, .pairs button[aria-pressed="true"] { color: white; background: #15473a; }
-.pairs summary { color: #184a75; cursor: pointer; padding-block: .55rem; }
+.pairs button:hover { background: #e4efe9; }
+.pairs button[aria-pressed="true"] { color: white; background: #1b2538; border-color: #1b2538; }
+.pairs summary { min-height: 44px; color: #184a75; cursor: pointer; padding-block: .55rem; }
 .pairs :focus-visible, #review :focus-visible { outline: 3px solid #19477f; outline-offset: 3px; }
 .pairs details p:first-of-type { font-weight: 700; color: #15473a; }
 #review { margin-block: 1rem; }
+main > a, #result-link:not([hidden]), footer a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+}
