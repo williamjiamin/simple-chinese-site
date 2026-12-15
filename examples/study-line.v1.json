@@ -1,0 +1,24 @@
+{
+  "version":1,
+  "units":"syllable-index,start-inclusive,end-exclusive",
+  "repeat":3, "gapMs":650,
+  "palette":[
+    ["#8D3028","#FFBAB1","#F6E2DC","#432B2C"],
+    ["#805008","#FFD17C","#F9EDD5","#433623"],
+    ["#21493A","#B8EDCC","#E3EDE2","#253A31"],
+    ["#214F8F","#A9C9FF","#E5ECF9","#263952"],
+    ["#49493E","#E8E1D0","#F2EBDD","#3A372E"]
+  ],
+  "contours":[
+    ["妈","ma1","mother","High level"],
+    ["麻","ma2","hemp","Rising"],
+    ["马","ma3","horse","Dipping"],
+    ["骂","ma4","scold","Falling"]
+  ],
+  "pairs":["neutral","greeting","one-day","negation"],
+  "bridges":[
+    {"id":"review","classical":"温故而知新","modern":"复习学过的内容，就能有新的理解。","english":"Review what you have learnt to gain a fresh understanding.","word":"理解","reading":["li3","jie3"],"focus":"理","radical":"王","parts":["王","里"]},
+    {"id":"patience","classical":"欲速则不达","modern":"做事要有耐心，太急反而达不到目的。","english":"Hurrying can keep you from your goal.","word":"耐心","reading":["nai4","xin1"],"focus":"耐","radical":"寸","parts":["而","寸"]},
+    {"id":"others","classical":"三人行，必有我师焉","modern":"与别人同行，总有人值得我学习。","english":"Among my companions there is always someone I can learn from.","word":"别人","reading":["bie2","ren2"],"focus":"别","radical":"刂","parts":["另","刂"]}
+  ]
+}
