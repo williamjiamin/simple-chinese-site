@@ -305,6 +305,21 @@
   }
 };
   // END_DATA
+  // Static stop codes, not a URL reader, account sync or a location service.
+  const gardens = [
+  // GARDEN_PAIRS_V1
+  ["H1", "hama", "pine", "松", "ま·つ", "松树", "song1 shu4", "sōng shù", "pine tree"],
+  ["H2", "hama", "peony", "牡丹", "ぼ·た·ん", "牡丹", "mu3 dan1", "mǔ dān", "peony"],
+  ["H3", "hama", "pond", "潮入", "し·お·い·り", "潮汐", "chao2 xi1", "cháo xī", "tides"],
+  ["H4", "hama", "bridge", "檜", "ひ·の·き", "木桥", "mu4 qiao2", "mù qiáo", "wooden bridge"],
+  ["H5", "hama", "tea", "抹茶", "ま·っ·ちゃ", "绿茶", "lü4 cha2", "lǜ chá", "green tea"],
+  ["K1", "koishi", "cherry", "桜", "さ·く·ら", "樱花", "ying1 hua1", "yīng huā", "cherry blossom"],
+  ["K2", "koishi", "lake", "池", "い·け", "池塘", "chi2 tang2", "chí táng", "pond"],
+  ["K3", "koishi", "moon", "満月", "ま·ん·げ·つ", "满月", "man3 yue4", "mǎn yuè", "full moon"],
+  ["K4", "koishi", "rice", "稲", "い·ね", "水稻", "shui3 dao4", "shuǐ dào", "paddy rice"],
+  ["K5", "koishi", "inner", "内庭", "う·ち·に·わ", "庭院", "ting2 yuan4", "tíng yuàn", "courtyard"],
+  // END_GARDEN_PAIRS
+  ];
   const $ = selector => document.querySelector(selector);
   const lab = $("#tone-lab"), opening = $(".opening"), lower = $(".lower");
   if (!lab || !opening || !lower || !$("#tone-mode")) return;
@@ -437,7 +452,7 @@
     svg.setAttribute("aria-hidden", "true");
     path.setAttribute("d", lines[i]);
     svg.append(path);
-    graph.append(svg, node("span", "", (i + 1) + " · " + label));
+    graph.append(svg, node("span", "", ["1st", "2nd", "3rd", "4th"][i] + " Tone (" + label + ")"));
     card.append(head, node("span", "sense", meaning), graph, play(key, 1));
     sounds.append(card);
   });
@@ -502,6 +517,44 @@
   $("#tone-mode").addEventListener("click", () => { stop(); updatePairs(); refresh(); });
   updatePairs();
   lab.append(tip);
+
+  const walk = node("section", "garden-lab");
+  const gardenLabel = node("label", "study-kicker", "Garden walk · choose a stop code");
+  const select = node("select");
+  select.id = "garden-stop";
+  gardenLabel.htmlFor = select.id;
+  const answer = node("div", "garden-answer");
+  answer.setAttribute("aria-live", "polite");
+  answer.setAttribute("aria-atomic", "true");
+  for (const [code, region, , word, , , , , meaning] of gardens) {
+    const label = region === "hama" ? "Hama-rikyu" : "Koishikawa";
+    const option = node("option", "", code + " · " + label + " · " + word + " · " + meaning);
+    option.value = code;
+    select.append(option);
+  }
+  function showGarden() {
+    const [code, , , word, beats, hanzi, numbers, pinyin, meaning] = gardens[select.selectedIndex];
+    const head = node("p", "garden-word");
+    head.append(node("b", "", code), " Japanese · ", node("span", "", word + "  " + beats, "ja"));
+    const label = node("p", "", "Mandarin · " + meaning);
+    const pair = node("div", "garden-pair");
+    pair.append(zh(hanzi), tone(pinyin));
+    for (const syllable of numbers.split(" ")) {
+      const digit = Number(syllable.slice(-1));
+      const pattern = sounds.children[digit-1].querySelector("svg").cloneNode(true);
+      const chip = node("span", "garden-contour", String(digit));
+      chip.setAttribute("role", "img");
+      chip.setAttribute("aria-label", "Tone " + digit + ", " + deck.contours[digit-1][3]);
+      chip.append(pattern);
+      pair.append(chip);
+    }
+    answer.replaceChildren(head, label, pair);
+  }
+  select.addEventListener("change", () => { stop(); showGarden(); });
+  walk.append(gardenLabel, select, answer, node("p", "lab-caption",
+    "Match the code in the app’s Tone Lab to review. A related scene word, not a literal translation. No study history is transferred."));
+  showGarden();
+  lab.append(walk);
   const bridge = node("section", "classics");
   bridge.id = "classics";
   const title = node("h2", "", "From the classics to everyday speech");
