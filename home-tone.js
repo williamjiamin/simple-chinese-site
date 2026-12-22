@@ -424,7 +424,11 @@
   window.addEventListener("pageshow", refresh);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && active) stop("Stopped."); });
 
-  const lines = ["M3 9H77", "M3 30C35 30 49 5 77 5", "M3 10C21 10 21 30 36 30S58 6 77 6", "M3 6C34 6 51 30 77 30"];
+  const cadence = globalThis.SimpleChineseCadence;
+  lab.querySelectorAll('svg').forEach(svg => {
+    const suffix = svg.closest(".tone-chip")?.className.match(/tone-chip-([1-5])\b/);
+    if (suffix) cadence?.draw(svg, Number(suffix[1]));
+  });
   deck.contours.forEach(([hanzi,,meaning,label], i) => {
     const key = "ma" + (i + 1);
     const card = node("article", "contour");
@@ -432,11 +436,10 @@
     head.append(tone(deck.cues[key].spoken), node("span", "dot", " · "), zh(hanzi));
     const graph = node("div", "graph");
     const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 80 36");
     svg.setAttribute("aria-hidden", "true");
-    path.setAttribute("d", lines[i]);
-    svg.append(path);
+    cadence?.draw(svg, i + 1);
     graph.append(svg, node("span", "", (i + 1) + " · " + label));
     card.append(head, node("span", "sense", meaning), graph, play(key, 1));
     sounds.append(card);

@@ -24,17 +24,60 @@ def lesson():
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Mandarin tone pairs",
+  "@id": "mandarin-tones.html#page",
+  "url": {
+    "@id": "mandarin-tones.html"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": {
+      "@id": "./"
+    },
+    "name": "Simple Chinese: Pinyin & Hanzi"
+  },
+  "relatedLink": [
+      { "@id": "./#tone-lab" },
+    {
+      "@id": "../simple-japanese-site/study-cards.html#station-pack"
+    },
+    {
+      "@id": "https://dictore.com/#koelens-example"
+    }
+  ],
+  "mainEntity": {
+    "@type": "LearningResource",
+    "@id": "mandarin-tones.html#lesson",
+    "name": "Mandarin tone pairs",
+    "url": {
+      "@id": "mandarin-tones.html"
+    },
+    "inLanguage": [
+      "en",
+      "zh-Hans"
+    ],
+    "learningResourceType": "Practice exercise",
+    "teaches": "Mandarin tone changes"
+  }
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mandarin tone changes: six Pinyin pairs | Simple Chinese</title>
 <meta name="description" content="Try six Mandarin pairs. Compare dictionary Pinyin with a connected reading for third tones, the number one and the negative.">
 <link rel="canonical" href="https://williamjiamin.github.io/simple-chinese-site/mandarin-tones.html">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mandarin-tones.css">
+<script src="tone-cadence.js" defer></script>
 <script src="mandarin-tones.js" defer></script>
 </head>
 <body>
 <main>
-<a href="index.html">Simple Chinese</a>
+<a href="./">Simple Chinese</a>
 <h1>Which tone starts the pair?</h1>
 <p class="tagline">Read both syllables as one group. Pick the first sound, then compare it with the dictionary form.</p>
 <p>In a pair of third tones, the first usually rises. Look at the second syllable for a clue. These six examples show one connected reading, not a change in spelling.</p>
@@ -62,6 +105,7 @@ def lesson():
 </article>''')
     parts.append('''</div>
 <p><a href="#review" id="result-link" hidden>Check your total or start again</a></p>
+<p class="sound-links"><a href="./#tone-lab">Mandarin tone lab</a> · Compare the two syllables with <a href="../simple-japanese-site/study-cards.html#station-pack">Japanese object cards</a>. See a word in context: <a href="https://dictore.com/#koelens-example" rel="noreferrer">KoeLens example on Dictore</a>.</p>
 <footer><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
 </main>
 </body>

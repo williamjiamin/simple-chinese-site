@@ -16,10 +16,7 @@
   margin: 0;
   min-width: 0;
   max-width: 100%;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
 }
 .sc-home .sc-nav a:focus-visible { outline-offset: -3px; }
 .sc-home .sc-nav a { flex: none; min-width: 44px; white-space: nowrap; min-height: 44px; margin: 0; display: inline-flex; align-items: center; color: var(--ink); }
