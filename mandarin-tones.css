@@ -4,6 +4,11 @@
 .pairs [lang="zh-Hans"] { display: block; font-size: 2.35rem; color: #15473a; }
 .pairs [lang="zh-Latn-pinyin"] { font-size: 1.25rem; }
 .pairs button, #review button { background: #f4fbf8; color: #144637; font: inherit; padding: .4rem 1.15rem; border: 1px solid; border-radius: 2rem; min-height: 46px; margin: .25rem .5rem .25rem 0; cursor: pointer; }
+/* The rounded border and aria-pressed color already show the selection.
+   Suppress only the transient touch overlay; keyboard focus stays visible. */
+.pairs [role="group"] > button {
+  -webkit-tap-highlight-color: transparent;
+}
 .pairs button:hover { background: #e4efe9; }
 .pairs button[aria-pressed="true"] { color: white; background: #1b2538; border-color: #1b2538; }
 .pairs summary { min-height: 44px; color: #184a75; cursor: pointer; padding-block: .55rem; }
