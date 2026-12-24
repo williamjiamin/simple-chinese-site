@@ -1,7 +1,8 @@
 /* Home-only layer. Existing legal/support styles and content do not change. */
 .sc-home {
-  --paper: #f7f4ec; --panel: #fffcf4; --ink: #1c1e1b; --quiet: #4c554c;
+  --paper: #f7f4ec; --panel: #fffcf5; --ink: #1c1e1b; --quiet: #4c554c;
   --jade: #315b4d; --jade-soft: #dce8dc; --red: #983b30; --stone: #d9d2c3;
+  --cue-line: #87998a; --cue-fill: #e3ebe3; --cue-focus: #477a65;
   background: var(--paper); color: var(--ink);
   font: 1rem/1.55 system-ui, sans-serif;
 }
@@ -39,11 +40,11 @@
 .sc-home .lab-caption { color: var(--quiet); font-size: .86rem; margin: .23rem 0 0; }
 .sc-home #tone-mode { min-height: 44px; border: 1px solid var(--jade); background: var(--panel); color: var(--jade); border-radius: 2rem; padding: .44rem .82rem; font: 680 .9rem/1.25 system-ui, sans-serif; cursor: pointer; }
 .sc-home #tone-mode[aria-pressed="true"] { background: #1b2538; color: #fffdf5; border-color: #1b2538; }
-.sc-home #tone-examples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+.sc-home #tone-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: clamp(.65rem, 1.5vw, 1rem); }
 .sc-home .studio-card { padding: .72rem .9rem; background: var(--panel); border: 1px solid var(--stone); border-radius: .8rem; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .15rem .4rem; align-items: center; align-content: start; }
 .sc-home .studio-card h3 { grid-column: 1; grid-row: 2; margin: 0; font-size: clamp(1.34rem, 3vw, 1.74rem); letter-spacing: .04em; }
 .sc-home .tile-kicker { grid-column: 1 / -1; margin: 0; font-size: .67rem; }
-.sc-home .pair-reading { grid-column: 1; grid-row: 3; font: bold 1.04rem/1.5 system-ui, sans-serif; margin: 0; color: var(--jade); }
+.sc-home .pair-reading { grid-column: 1; grid-row: 3; font: 700 1.04rem/1.55 system-ui, sans-serif; margin: 0; color: #275446; overflow-wrap: normal; }
 .sc-home .pair-meaning { grid-column: 1 / -1; margin: .38rem 0 0; font-size: .86rem; color: var(--quiet); }
 .sc-home .tone-rail { display: flex; grid-row: 2 / span 2; grid-column: 2; gap: .22rem; }
 .sc-home .tone-chip { display: flex; flex-direction: column; align-items: center; font-size: .74rem; font-weight: 760; width: 1.7rem; padding: .2rem .12rem; border-radius: .45rem; background: var(--jade-soft); color: #21493a; }
@@ -110,12 +111,12 @@
 .line-ready .privacy-preview { margin-top: 2.3rem; border: 1px solid var(--stone); border-left-width: 5px; border-radius: .5rem; padding: .6rem .95rem; font-size: .92rem; }
 .line-ready .privacy-preview p { font-size: .84rem; }
 .line-ready .sounds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .84rem; margin-top: .72rem; }
-.line-ready .contour { border-radius: .7rem; border: 1px solid var(--stone); display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 0 .28rem; padding: .72rem .48rem .72rem .9rem; min-height: 5.25rem; }
+.line-ready .contour { border-radius: .7rem; border: 1px solid #aaa28e; background: var(--panel); display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 0 clamp(.28rem, .6vw, .52rem); padding: .72rem .48rem .72rem .9rem; min-height: 5.25rem; }
 .line-ready .contour h3 { font: 700 clamp(1.1rem,1.9vw,1.65rem)/1.35 system-ui,sans-serif; }
 .line-ready .contour .dot { color: #aaa18e; }
 .line-ready .sense { font-size: .88rem; color: var(--quiet); grid-column: 1; }
-.line-ready .graph { grid-column: 2; grid-row: 1/3; font-size: .73rem; min-width: 5rem; text-align: center; }
-.line-ready .graph svg { display: block; width: clamp(3.7rem,6vw,5.4rem); margin-inline: auto; stroke-width: 2.8; stroke-linecap: round; stroke: var(--jade); fill: none; }
+.line-ready .graph { color: #275446; grid-column: 2; grid-row: 1/3; font-size: .73rem; min-width: 5rem; text-align: center; }
+.line-ready .graph svg { display: block; width: clamp(3.7rem,6vw,5.4rem); margin-inline: auto; stroke-width: 3; stroke-linecap: round; stroke: var(--jade); fill: none; }
 .line-ready .cue { font: 700 .87rem/1 system-ui,sans-serif; color: #244f40; min-height: 44px; min-width: 44px; background: var(--jade-soft); border-radius: 2rem; border: 1px solid transparent; cursor: pointer; padding: .5rem .9rem; }
 .line-ready .cue:disabled { cursor: not-allowed; color: #58544a; background-color: var(--stone); }
 .line-ready .contour .cue { grid-column: 3; grid-row: 1/3; padding: 0; background: radial-gradient(circle closest-side,var(--stone) 65%,transparent 69%); }
@@ -159,7 +160,7 @@
 .line-ready .gloss strong { color: var(--jade); }
 .line-ready .gloss .cue { margin-top: .6rem; }
 @media (min-width: 961px) {
-  .line-ready #tone-examples { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .line-ready #tone-examples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 }
 @media (max-width: 1130px) {
   .line-ready .opening { gap: 2rem; }
@@ -252,14 +253,17 @@
   .line-ready .study-export :focus-visible { outline-color: Highlight; }
 }
 
-/* The dark frame is common to all pitch pairs. Keep the authored hue, contour,
+/* The soft frame is common to all pitch pairs. Keep the authored hue, contour,
    numeral and neutral marker so neither speech nor colour is required. */
 .sc-home #tone-examples .tone-rail:not([hidden]) {
-  padding: 4px;
-  gap: 4px;
-  background: #1b2538;
-  border-radius: .8rem;
+  padding: 3px;
+  gap: 3px;
+  min-inline-size: 0;
+  background: var(--cue-fill);
+  border: 1px solid var(--cue-line);
+  border-radius: .65rem;
   align-items: center;
+  justify-self: end;
 }
 .sc-home #tone-examples .tone-chip {
   width: 2rem;
@@ -279,9 +283,9 @@
 .sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* Leave the two sets of authored tone chips and the reading switch intact. */
-.sc-home #tone-examples .tone-rail:not([hidden]) { background: #39291c; }
+.sc-home #tone-examples .studio-card { border-color: #a39b88; }
 .sc-home #tone-examples article:is(:hover,:focus-within) .tone-rail:not([hidden]) {
-  box-shadow: 0 0 0 2px #e59839;
+  box-shadow: 0 0 0 1px var(--cue-focus);
 }
 .sc-home #tone-examples .tone-chip svg path { stroke-width: 2.6; }
 .sc-home #tone-examples h3 { font-weight: 700; }
